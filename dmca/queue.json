@@ -824,6 +824,22 @@
       "action": "auto-remove",
       "processedAt": "2026-11-11T19:50:56.716Z",
       "result": "processed"
+    },
+    {
+      "messageId": "1a22d5608c1cb9a0",
+      "date": "Mon, 30 Nov 2026 08:42:22 -0800",
+      "fromDomain": "google.com",
+      "reportId": "4-3058000042391-0118570981",
+      "targets": [
+        {
+          "type": "player",
+          "slug": null,
+          "tmdbId": 1294189
+        }
+      ],
+      "action": "auto-remove",
+      "processedAt": "2026-12-01T03:07:24.137Z",
+      "result": "processed"
     }
   ],
   "manualReview": [

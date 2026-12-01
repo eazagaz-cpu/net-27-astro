@@ -53,6 +53,7 @@ export const DMCA_DENIED_SLUGS = new Set<string>([
 
 /** TMDB IDs that must not be served (belt-and-suspenders alongside slugs). */
 export const DMCA_DENIED_TMDB_IDS = new Set<number>([
+  1294189,  // TMDB ID 1294189 — Report 4-3058000042391-0118570981
   1291595,  // TMDB ID 1291595 — Report 7-2529000042483-0681827346
   1101412,  // TMDB ID 1101412 — Report ca42aef614ed81b6
   269149,  // TMDB ID 269149 — Report 8-1518000041978-0539538871
