@@ -840,6 +840,22 @@
       "action": "auto-remove",
       "processedAt": "2026-12-01T03:07:24.137Z",
       "result": "processed"
+    },
+    {
+      "messageId": "1a28364ba530e4b6",
+      "date": "Thu, 17 Dec 2026 09:45:43 +0000",
+      "fromDomain": "notify.cloudflare.com",
+      "reportId": "1fbba08444facbc4",
+      "targets": [
+        {
+          "type": "player",
+          "slug": null,
+          "tmdbId": 1284046
+        }
+      ],
+      "action": "auto-remove",
+      "processedAt": "2026-12-17T13:43:57.268Z",
+      "result": "processed"
     }
   ],
   "manualReview": [
