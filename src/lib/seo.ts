@@ -40,8 +40,8 @@ function truncateSeoText(value: string, maxLength: number): string {
 
 const REGION_NAMES: Record<string, string> = { IN: 'India', US: 'the US' };
 
-/** Characters available for a page title once generateSEO appends " | NET27 Watch" (Google desktop & mobile budget: 60-65 chars). */
-const TITLE_BUDGET = 65 - ` | ${SITE_NAME}`.length;
+/** Characters available for a page title once generateSEO appends " | NET27 Watch" (Google budget: 60 chars). */
+const TITLE_BUDGET = 60 - ` | ${SITE_NAME}`.length;
 
 interface TitleSeoInput {
   name: string;

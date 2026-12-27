@@ -99,15 +99,55 @@ const personSchema = {
     <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-bg-primary)] to-transparent"></div>
     <div class="relative z-10 mx-auto max-w-full px-[clamp(16px,2vw,64px)] pt-24 pb-10">
       <Breadcrumbs items={breadcrumbs} />
-      <h1 class="mt-4 text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
-        <span class="gradient-text">{person.name}</span>
-      </h1>
-      <p class="mt-2 text-sm font-medium text-[var(--color-primary)]">{roleLabel}</p>
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center gap-5">
+        <div
+          id="person-avatar"
+          data-person-name={person.name}
+          class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shrink-0 border border-white/10 bg-white/5 flex items-center justify-center text-2xl font-bold text-white/60 shadow-lg"
+        >
+          <span aria-hidden="true">{person.name.split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || '').join('')}</span>
+          <img
+            id="person-avatar-img"
+            src=""
+            alt={person.name}
+            width="112"
+            height="112"
+            loading="eager"
+            decoding="async"
+            class="hidden absolute inset-0 w-full h-full object-cover"
+          />
+        </div>
+        <div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+            <span class="gradient-text">{person.name}</span>
+          </h1>
+          <p class="mt-2 text-sm font-medium text-[var(--color-primary)]">{roleLabel}</p>
+        </div>
+      </div>
       <p class="mt-4 max-w-3xl text-sm md:text-base text-[var(--color-text-secondary)] leading-relaxed">
         {`${summary} ${creditLine}`}
       </p>
     </div>
   </section>
+
+  <script is:inline>
+    (function() {
+      var box = document.getElementById('person-avatar');
+      var img = document.getElementById('person-avatar-img');
+      if (!box || !img) return;
+      var name = box.getAttribute('data-person-name');
+      if (!name) return;
+      fetch('/api/tmdb/person?name=' + encodeURIComponent(name))
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (data && data.profileUrl) {
+            img.onload = function() { img.classList.remove('hidden'); };
+            img.src = data.profileUrl;
+          }
+        })
+        .catch(function() {});
+    })();
+  </script>
 
   <div class="mx-auto max-w-full px-[clamp(16px,2vw,64px)] py-12 space-y-16">
     {acted.length > 0 && (
