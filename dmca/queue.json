@@ -856,6 +856,22 @@
       "action": "auto-remove",
       "processedAt": "2026-12-17T13:43:57.268Z",
       "result": "processed"
+    },
+    {
+      "messageId": "1a2d23731bcf5a6a",
+      "date": "Fri, 1 Jan 2027 17:05:59 +0000",
+      "fromDomain": "markscan.in",
+      "reportId": null,
+      "targets": [
+        {
+          "type": "player",
+          "slug": null,
+          "tmdbId": 1444466
+        }
+      ],
+      "action": "auto-remove",
+      "processedAt": "2027-01-01T20:27:57.980Z",
+      "result": "processed"
     }
   ],
   "manualReview": [
